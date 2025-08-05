@@ -1,18 +1,13 @@
 # Dockerfile
-FROM node:22-alpine
+FROM node:18-alpine
 
-# Set working directory
-WORKDIR /usr/src/app
+WORKDIR /app
 
-# Copy package.json and install dependencies
 COPY package*.json ./
 RUN npm install
 
-# Copy app source
 COPY . .
 
-# Expose port
-EXPOSE 3000
+RUN npm run build
 
-# Start the app
-CMD ["node", "app.js"]
+CMD ["node", "dist/index.js"]
